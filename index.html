@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Predictor | College Event Participation</title>
+    <meta name="description"
+        content="Predict college event turnout and get resource suggestions using AI-powered estimation.">
+    <link rel="stylesheet" href="index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Left Side: Input Form -->
+        <div class="glass-card animate-fade-in">
+            <h1>Event Predictor</h1>
+            <p class="subtitle">Enter event details to estimate turnout and resources.</p>
+
+            <form id="predictorForm">
+                <div class="form-group">
+                    <label for="eventType">Event Type</label>
+                    <select id="eventType" required>
+                        <option value="" disabled selected>Select event type</option>
+                        <option value="technical">Technical Workshop / Symposium</option>
+                        <option value="cultural">Cultural / Fest</option>
+                        <option value="sports">Sports Tournament</option>
+                        <option value="seminar">Guest Lecture / Seminar</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="pastParticipation">Past Average Participation</label>
+                    <input type="number" id="pastParticipation" placeholder="e.g. 150" required min="0">
+                </div>
+
+                <div class="form-group">
+                    <label for="deptStrength">Department Strength</label>
+                    <input type="number" id="deptStrength" placeholder="e.g. 500" required min="1">
+                </div>
+
+                <button type="submit" id="predictBtn">Generate Prediction</button>
+            </form>
+        </div>
+
+        <!-- Right Side: Results -->
+        <div class="results-section">
+            <div id="turnoutResult" class="result-card glass-card">
+                <p class="result-label">Expected Turnout</p>
+                <div class="result-value">--</div>
+                <div id="turnoutTrend" style="margin-top: 5px; font-size: 0.9rem;"></div>
+            </div>
+
+            <div id="resourceResult" class="result-card glass-card">
+                <p class="result-label">Resource Suggestions</p>
+                <ul class="resource-list" id="resourceList">
+                    <li class="resource-item">Submit form to see suggestions</li>
+                </ul>
+            </div>
+
+            <div class="prediction-tip animate-fade-in" style="animation-delay: 0.3s;">
+                <strong>💡 Pro Tip:</strong> Cultural events typically see a 20% higher turnout compared to technical
+                workshops at the start of the semester.
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
